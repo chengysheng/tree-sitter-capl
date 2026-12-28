@@ -26,3 +26,15 @@ void Expressions()
     a = (enum VtSig_Switch)$Active;
     a = ((message Msg1) msg).byte(2);
 }
+
+==================
+backtick identifiers and extended id numbers
+==================
+
+void Backtick()
+{
+    @sysvar::`TestCase::ALL = 0;
+    @`TestCase::TG0 = 1;
+    if (@sysvar::`TestCase::TG0_TC02_SC01 == 1)
+        write("run");
+}

@@ -147,7 +147,7 @@ module.exports = grammar({
       field('body', $.compound_statement),
     ),
 
-    void_type: $ => 'void',
+    void_type: $ => choice('void', 'Void', 'VOID'),
 
     parameter_list: $ => seq(
       '(',
@@ -260,10 +260,10 @@ module.exports = grammar({
 
     class_type: $ => choice(
       'Timer', 'MsTimer', 'File', 'file', 'TcpSocket', 'UdpSocket',
-      'TestCheck', 'TestStimulus', 'DiagRequest', 'DiagResponse',
+      'TestCheck', 'TestStimulus',
     ),
 
-    timer_type: $ => choice('timer', 'msTimer'),
+    timer_type: $ => choice('timer', 'msTimer', 'mstimer', 'MSTIMER'),
 
     message_like_type: $ => seq(
       choice(...MESSAGE_LIKE_KEYWORDS),
@@ -282,7 +282,7 @@ module.exports = grammar({
     )),
 
     diag_message_type: $ => seq(
-      choice('diagRequest', 'diagResponse'),
+      choice('diagRequest', 'diagResponse', 'DiagRequest', 'DiagResponse'),
       field('qualifier', choice($.symbol_path, $.string_literal, $.this_expression)),
     ),
 
@@ -502,7 +502,7 @@ module.exports = grammar({
 
     symbol_path: $ => seq(
       $.identifier,
-      repeat(seq(choice('::', '.'), $.identifier)),
+      repeat(seq(choice('::', '.'), choice($.identifier, $.message_id))),
     ),
 
     this_expression: $ => 'this',
@@ -513,15 +513,17 @@ module.exports = grammar({
 
     // ------------------------------------------------------- literals, etc.
 
-    identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    // CAPL allows escaping a symbolic identifier with a leading backtick,
+    // e.g. `@sysvar::`TestCase::ALL` or `` @`TestCase::TG0 ``.
+    identifier: $ => /`?[a-zA-Z_][a-zA-Z0-9_]*/,
 
     number: $ => token(choice(
-      /0[xX][0-9a-fA-F]+[uUlL]*/,
+      /0[xX][0-9a-fA-F]+[xX]?[uUlL]*/,
       /0[bB][01]+[uUlL]*/,
       /[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?[fFlL]?/,
       /\.[0-9]+([eE][+-]?[0-9]+)?[fFlL]?/,
       /[0-9]+[eE][+-]?[0-9]+[fFlL]?/,
-      /[0-9]+[uUlLfF]*/,
+      /[0-9]+[xX]?[uUlLfF]*/,
     )),
 
     string_literal: $ => token(/"(\\.|[^"\\\r\n])*"/),

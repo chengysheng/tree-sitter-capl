@@ -355,3 +355,64 @@ variables
       (declarator_list
         (declarator
           (identifier))))))
+
+==================
+case variants and qualified diag / message declarations
+==================
+
+variables
+{
+    DiagRequest EP37.ExtendedSession extendedSession;
+    mstimer TesterPresentKeep;
+    message CAN1.0x7FF TesterPresent = {dlc = 8, byte(0) = 0x02};
+    const dword START_ID = 0x1B000000x;
+}
+
+---
+
+(source_file
+  (variables_block
+    (declaration
+      (type_specifier
+        (diag_message_type
+          (symbol_path
+            (identifier)
+            (identifier))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (timer_type))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (symbol_path
+              (identifier)
+              (message_id)))))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (initializer_list
+              (assignment_expression
+                (identifier)
+                (number))
+              (selector_designator
+                (selector_keyword)
+                (argument_list
+                  (number))
+                (initializer
+                  (number))))))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (number)))))))

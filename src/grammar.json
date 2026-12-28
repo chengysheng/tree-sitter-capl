@@ -374,8 +374,21 @@
       ]
     },
     "void_type": {
-      "type": "STRING",
-      "value": "void"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "void"
+        },
+        {
+          "type": "STRING",
+          "value": "Void"
+        },
+        {
+          "type": "STRING",
+          "value": "VOID"
+        }
+      ]
     },
     "parameter_list": {
       "type": "SEQ",
@@ -1054,14 +1067,6 @@
         {
           "type": "STRING",
           "value": "TestStimulus"
-        },
-        {
-          "type": "STRING",
-          "value": "DiagRequest"
-        },
-        {
-          "type": "STRING",
-          "value": "DiagResponse"
         }
       ]
     },
@@ -1075,6 +1080,14 @@
         {
           "type": "STRING",
           "value": "msTimer"
+        },
+        {
+          "type": "STRING",
+          "value": "mstimer"
+        },
+        {
+          "type": "STRING",
+          "value": "MSTIMER"
         }
       ]
     },
@@ -1221,6 +1234,14 @@
             {
               "type": "STRING",
               "value": "diagResponse"
+            },
+            {
+              "type": "STRING",
+              "value": "DiagRequest"
+            },
+            {
+              "type": "STRING",
+              "value": "DiagResponse"
             }
           ]
         },
@@ -3221,8 +3242,17 @@
                 ]
               },
               {
-                "type": "SYMBOL",
-                "name": "identifier"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "message_id"
+                  }
+                ]
               }
             ]
           }
@@ -3279,7 +3309,7 @@
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[a-zA-Z_][a-zA-Z0-9_]*"
+      "value": "`?[a-zA-Z_][a-zA-Z0-9_]*"
     },
     "number": {
       "type": "TOKEN",
@@ -3288,7 +3318,7 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "0[xX][0-9a-fA-F]+[uUlL]*"
+            "value": "0[xX][0-9a-fA-F]+[xX]?[uUlL]*"
           },
           {
             "type": "PATTERN",
@@ -3308,7 +3338,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[0-9]+[uUlLfF]*"
+            "value": "[0-9]+[xX]?[uUlLfF]*"
           }
         ]
       }
