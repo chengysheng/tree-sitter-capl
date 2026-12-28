@@ -1,0 +1,357 @@
+==================
+primitive declarations with initializers
+==================
+
+variables
+{
+    const int kMaxLen = 16;
+    byte gBuffer[64];
+    int gMatrix[2][2] = {{1, 2}, {3, 4}};
+    char gText[12] = "Hello CAPL";
+    float gMap[float, 8];
+    float gMap2[int64];
+    char[30] s[char[]];
+    struct Point p;
+    enum State st;
+    stack long l1 = 1, l2 = 2;
+}
+
+---
+
+(source_file
+  (variables_block
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (number)))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (number)))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (number))
+          (array_suffix
+            (number))
+          (initializer
+            (initializer_list
+              (initializer_list
+                (number)
+                (number))
+              (initializer_list
+                (number)
+                (number)))))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (number))
+          (initializer
+            (string_literal)))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (associative_key_type
+              (primitive_type))
+            (number)))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (associative_key_type
+              (primitive_type))))))
+    (declaration
+      (type_specifier
+        (array_type_specifier
+          (primitive_type)
+          (array_suffix
+            (number))))
+      (declarator_list
+        (declarator
+          (identifier)
+          (array_suffix
+            (associative_key_type
+              (primitive_type))))))
+    (declaration
+      (type_specifier
+        (struct_type
+          (identifier)))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (enum_type
+          (identifier)))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (primitive_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (number)))
+        (declarator
+          (identifier)
+          (initializer
+            (number)))))))
+
+==================
+message, timer, diagnostic and class declarations
+==================
+
+variables
+{
+    message 0x100 gMsgTx = {dlc = 8, byte(0) = 0x11};
+    message EngineData gEngine;
+    message * gAnyMsg = {word(0) = 0x1234};
+    message motbus::EngineData gQualified;
+    multiplexed_message Msg1 mux;
+    msTimer gTimer;
+    timer gSeconds;
+    diagRequest Door.defaultSessionStart gReq;
+    diagResponse this gResp;
+    Timer gCycle;
+    File gLog("log.txt", 1, 0);
+    sysvarInt gSysVar;
+    dbMsg * msgDef;
+}
+
+---
+
+(source_file
+  (variables_block
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (message_id))))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (initializer_list
+              (assignment_expression
+                (identifier)
+                (number))
+              (selector_designator
+                (selector_keyword)
+                (argument_list
+                  (number))
+                (initializer
+                  (number))))))))
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (symbol_path
+              (identifier)))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (wildcard))))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (initializer_list
+              (selector_designator
+                (selector_keyword)
+                (argument_list
+                  (number))
+                (initializer
+                  (number))))))))
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (symbol_path
+              (identifier)
+              (identifier)))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (message_like_type
+          (message_name
+            (symbol_path
+              (identifier)))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (timer_type))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (timer_type))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (diag_message_type
+          (symbol_path
+            (identifier)
+            (identifier))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (diag_message_type
+          (this_expression)))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (class_type))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (class_type))
+      (declarator_list
+        (declarator
+          (identifier)
+          (argument_list
+            (string_literal)
+            (number)
+            (number)))))
+    (declaration
+      (type_specifier
+        (sysvar_type))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (db_type))
+      (declarator_list
+        (declarator
+          (identifier))))))
+
+==================
+struct and enum definitions
+==================
+
+variables
+{
+    struct Point { int x; int y; } gOrigin;
+    struct Point gPoint = { x = 0.5, y = 3.8 };
+    struct { int first; int second; } pair;
+    enum State { State_Off = -1, State_On = 1 };
+    enum Colors { Red, Green, Blue, } gColor;
+}
+
+---
+
+(source_file
+  (variables_block
+    (struct_definition
+      (identifier)
+      (field_declaration_list
+        (declaration
+          (type_specifier
+            (primitive_type))
+          (declarator_list
+            (declarator
+              (identifier))))
+        (declaration
+          (type_specifier
+            (primitive_type))
+          (declarator_list
+            (declarator
+              (identifier)))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (declaration
+      (type_specifier
+        (struct_type
+          (identifier)))
+      (declarator_list
+        (declarator
+          (identifier)
+          (initializer
+            (initializer_list
+              (assignment_expression
+                (identifier)
+                (number))
+              (assignment_expression
+                (identifier)
+                (number)))))))
+    (struct_definition
+      (field_declaration_list
+        (declaration
+          (type_specifier
+            (primitive_type))
+          (declarator_list
+            (declarator
+              (identifier))))
+        (declaration
+          (type_specifier
+            (primitive_type))
+          (declarator_list
+            (declarator
+              (identifier)))))
+      (declarator_list
+        (declarator
+          (identifier))))
+    (enum_definition
+      (identifier)
+      (enumerator_list
+        (enumerator
+          (identifier)
+          (number))
+        (enumerator
+          (identifier)
+          (number))))
+    (enum_definition
+      (identifier)
+      (enumerator_list
+        (enumerator
+          (identifier))
+        (enumerator
+          (identifier))
+        (enumerator
+          (identifier)))
+      (declarator_list
+        (declarator
+          (identifier))))))

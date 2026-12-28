@@ -231,6 +231,11 @@ module.exports = grammar({
     // --------------------------------------------------------------- types
 
     type_specifier: $ => choice(
+      $._simple_type_specifier,
+      $.array_type_specifier,
+    ),
+
+    _simple_type_specifier: $ => choice(
       $.primitive_type,
       $.class_type,
       $.timer_type,
@@ -241,6 +246,9 @@ module.exports = grammar({
       $.sysvar_type,
       $.db_type,
     ),
+
+    // e.g. `char[30] s[char[]]` (associative field with a fixed-size char array value type)
+    array_type_specifier: $ => seq($._simple_type_specifier, repeat1($.array_suffix)),
 
     primitive_type: $ => choice(
       'byte', 'word', 'dword', 'qword', 'int', 'long', 'int64', 'char', 'float', 'double',

@@ -177,6 +177,57 @@
     }
   },
   {
+    "type": "array_type_specifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_suffix",
+          "named": true
+        },
+        {
+          "type": "class_type",
+          "named": true
+        },
+        {
+          "type": "db_type",
+          "named": true
+        },
+        {
+          "type": "diag_message_type",
+          "named": true
+        },
+        {
+          "type": "enum_type",
+          "named": true
+        },
+        {
+          "type": "message_like_type",
+          "named": true
+        },
+        {
+          "type": "primitive_type",
+          "named": true
+        },
+        {
+          "type": "struct_type",
+          "named": true
+        },
+        {
+          "type": "sysvar_type",
+          "named": true
+        },
+        {
+          "type": "timer_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "assignment_expression",
     "named": true,
     "fields": {
@@ -3573,6 +3624,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "array_type_specifier",
+          "named": true
+        },
         {
           "type": "class_type",
           "named": true

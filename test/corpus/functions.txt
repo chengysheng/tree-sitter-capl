@@ -1,0 +1,128 @@
+==================
+function definitions
+==================
+
+int Add(int a, int b)
+{
+    return a + b;
+}
+
+void MainTest()
+{
+    Add(1, 2);
+}
+
+write(int v[])
+{
+    int i;
+    for (i = 0; i < elCount(v); i++)
+        write("%03d", v[i]);
+}
+
+void process(struct Data data, dbMsg * msgDef, message * msg, int matrix[][])
+{
+    write("%d", data.x);
+}
+
+---
+
+(source_file
+  (function_definition
+    (type_specifier
+      (primitive_type))
+    (identifier)
+    (parameter_list
+      (parameter
+        (type_specifier
+          (primitive_type))
+        (identifier))
+      (parameter
+        (type_specifier
+          (primitive_type))
+        (identifier)))
+    (compound_statement
+      (return_statement
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (function_definition
+    (void_type)
+    (identifier)
+    (parameter_list)
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (number)
+            (number))))))
+  (function_definition
+    (identifier)
+    (parameter_list
+      (parameter
+        (type_specifier
+          (primitive_type))
+        (identifier)
+        (array_suffix)))
+    (compound_statement
+      (declaration
+        (type_specifier
+          (primitive_type))
+        (declarator_list
+          (declarator
+            (identifier))))
+      (for_statement
+        (assignment_expression
+          (identifier)
+          (number))
+        (binary_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (argument_list
+              (identifier))))
+        (update_expression
+          (identifier))
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (string_literal)
+              (subscript_expression
+                (identifier)
+                (identifier))))))))
+  (function_definition
+    (void_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (type_specifier
+          (struct_type
+            (identifier)))
+        (identifier))
+      (parameter
+        (type_specifier
+          (db_type))
+        (identifier))
+      (parameter
+        (type_specifier
+          (message_like_type
+            (message_name
+              (wildcard))))
+        (identifier))
+      (parameter
+        (type_specifier
+          (primitive_type))
+        (identifier)
+        (array_suffix)
+        (array_suffix)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal)
+            (field_expression
+              (identifier)
+              (field_name
+                (identifier)))))))))

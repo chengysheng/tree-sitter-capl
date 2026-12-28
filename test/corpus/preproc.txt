@@ -1,0 +1,20 @@
+==================
+conditional compilation and defines
+==================
+
+variables
+{
+    #define DEBUG_OUTPUTS
+    int x;
+}
+
+on message *
+{
+#if MEASUREMENT_SETUP
+    output(this);
+#else
+    write("setup only");
+#endif
+}
+
+#pragma message("hello")

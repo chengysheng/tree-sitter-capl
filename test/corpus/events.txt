@@ -1,0 +1,259 @@
+==================
+measurement and message events
+==================
+
+on start { write("start"); }
+on preStart { write("pre"); }
+on pre_start { write("pre2"); }
+on preStop { write("prestop"); }
+on stopMeasurement { write("stop"); }
+on message 0x100 { write("msg"); }
+on message * { output(this); }
+on message EngineData { write("engine"); }
+on message 0x100x { write("ext"); }
+on * { output(this); }
+
+---
+
+(source_file
+  (event_handler
+    (event_header
+      (event_type
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (number)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (this_expression))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (number)
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (wildcard)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (this_expression)))))))
+
+==================
+timer, sysvar, envVar, key, signal events
+==================
+
+on timer gTimer { write("t"); }
+on sysvar Demo::Counter { write("%d", @this); }
+on sysvar_change (Demo::A | Demo::B) { write("c"); }
+on sysvar_update sysvar::Log::LogFileState { write("u"); }
+on envvar EV_Power { write("e"); }
+on key 'a' { write("k"); }
+on key * { write("all"); }
+on signal LightState { write("s"); }
+on signal_update LightState { write("su"); }
+
+---
+
+(source_file
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal)
+            (sysvar_reference
+              (this_expression)))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)
+        (identifier)
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (char_literal)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal))))))
+  (event_handler
+    (event_header
+      (event_type
+        (identifier))
+      (event_argument
+        (identifier)))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list
+            (string_literal)))))))

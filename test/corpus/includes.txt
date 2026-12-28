@@ -1,0 +1,18 @@
+==================
+includes block with include and pragma
+==================
+
+includes
+{
+    #include "Common.cin"
+    #pragma library("..\\dll\\helper.dll")
+}
+
+---
+
+(source_file
+  (includes_block
+    (preproc_include
+      (preproc_include_directive)
+      (string_literal))
+    (preproc_directive)))

@@ -869,6 +869,19 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "_simple_type_specifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "array_type_specifier"
+        }
+      ]
+    },
+    "_simple_type_specifier": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
           "name": "primitive_type"
         },
         {
@@ -902,6 +915,22 @@
         {
           "type": "SYMBOL",
           "name": "db_type"
+        }
+      ]
+    },
+    "array_type_specifier": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_simple_type_specifier"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "array_suffix"
+          }
         }
       ]
     },
