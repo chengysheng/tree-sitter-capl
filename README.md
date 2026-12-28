@@ -1,8 +1,8 @@
 # tree-sitter-capl
 
 Tree-sitter grammar for Vector CAPL (Communication Access Programming Language)
-as used in Vector CANoe / CANalyzer. It powers the Zed CAPL extension
-(`zed-capl`), covering `.can` and `.cin` files.
+as used in Vector CANoe / CANalyzer. It powers the [Zed CAPL extension](https://github.com/chengysheng/zed-capl),
+covering `.can` and `.cin` files.
 
 ## Grammar coverage
 
