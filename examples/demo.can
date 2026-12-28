@@ -1,0 +1,142 @@
+/*@!Encoding:936*/
+// Demo CAPL file used to validate the tree-sitter-capl grammar and queries.
+includes
+{
+    #include "Common.cin"
+    #pragma library("..\\dll\\helper.dll")
+}
+
+variables
+{
+    const int kMaxLen = 16;
+    byte gBuffer[64];
+    int gMatrix[2][2] = {{1, 2}, {3, 4}};
+    float gMap[float, 8];
+    char gText[12] = "Hello CAPL";
+    message 0x100 gMsgTx = {dlc = 8, byte(0) = 0x11};
+    message EngineData gEngine;
+    message * gAnyMsg;
+    msTimer gTimer;
+    diagRequest Door.defaultSessionStart gReq;
+    Timer gCycle;
+    struct Point { int x; int y; } gOrigin;
+    struct Point gPoint = { x = 0.5, y = 3.8 };
+    enum State { State_Off = -1, State_On = 1 } gState;
+    sysvarInt gSysVar;
+
+    #if TEST_NODE
+    int gTestOnly = 1;
+    #endif
+}
+
+on start
+{
+    write("start: %d", kMaxLen);
+    setTimer(gTimer, 100);
+}
+
+on timer gTimer
+{
+    gMsgTx.byte(0) = @sysvar::Demo::Counter;
+    output(gMsgTx);
+}
+
+on message 0x100
+{
+    if (this.dlc > 0 && this.byte(0) == 0x11)
+    {
+        $LightState = this.byte(1);
+    }
+    else if (this.DLC == 8)
+    {
+        write("full frame");
+    }
+}
+
+on message *
+{
+    switch (this.id)
+    {
+        case 0x100:
+            break;
+        case 0x101:
+        {
+            gState = (enum State) 1;
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+on signal LightState
+{
+    int i;
+    for (i = 0; i < elCount(gBuffer); i++)
+    {
+        if (i % 2 == 0)
+            continue;
+        gBuffer[i] = (byte)i;
+    }
+    do
+    {
+        i--;
+    } while (i > 0);
+}
+
+on sysvar Demo::Counter
+{
+    write("counter = %d", @this);
+}
+
+on sysvar_update (Demo::A | Demo::B)
+{
+    write("updated");
+}
+
+on key 'a'
+{
+    write("key");
+}
+
+on diagResponse Door.*
+{
+    byte data[8];
+    this.GetPrimitiveData(data, elCount(data));
+}
+
+on stopMeasurement
+{
+    write("stop");
+}
+
+on pre_start
+{
+    @Demo::Init = 1;
+}
+
+testcase TC_First()
+{
+    testCaseTitle("First", "first test case");
+    testStep("1", "send frame");
+    output(gMsgTx);
+    testWaitForTimeout(50);
+}
+
+testfunction Helper()
+{
+    write("helper");
+}
+
+int Add(int a, int b)
+{
+    return a + b;
+}
+
+void MainTest()
+{
+    int result;
+    result = Add(1, 2) > 2 ? Add(3, 4) : 0;
+    write("%d", result);
+    TC_First();
+}

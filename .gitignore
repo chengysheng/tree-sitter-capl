@@ -1,0 +1,8 @@
+/local-corpus/
+/node_modules/
+/build/
+/target/
+*.dll
+*.so
+*.dylib
+*.wasm
