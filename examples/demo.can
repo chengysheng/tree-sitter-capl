@@ -104,7 +104,8 @@ on diagResponse Door.*
     byte data[8];
     this.GetPrimitiveData(data, elCount(data));
 }
-
+// 你好
+/* 你好 */
 on stopMeasurement
 {
     write("stop");
